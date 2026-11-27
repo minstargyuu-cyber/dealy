@@ -1,0 +1,215 @@
+import { AMORE } from './amore';
+import type { Pick } from './types';
+
+const CHECKED = '2026-11-17';
+const SET = ['세트', '기획', '리필', '+', '2개', '3개', 'x2', 'x3'];
+const FRAGRANCE = '향료가 들어 있어요. 향에 예민하시면 먼저 소량으로 확인해 보세요';
+
+/** 클렌저: 질문 id는 type / skin / feel / budget */
+export const cleanserPicks: Pick[] = [
+  {
+    id: 'aestura-gentle-foaming',
+    item: 'cleanser',
+    brand: '에스트라',
+    name: '아토베리어365 젠틀 포밍클렌저',
+    search: '에스트라 아토베리어365 젠틀 포밍클렌저',
+    must: ['에스트라', '아토베리어', '젠틀', '포밍'],
+    not: SET,
+    fits: { type: ['foam'], skin: ['sensitive', 'dry', 'combo'], feel: ['mild'] },
+    avoid: { feel: ['deep'] },
+    facts: [
+      '펌프를 누르면 거품으로 나오는 150ml 클렌저예요',
+      '전성분에 세라마이드와 콜레스테롤이 들어 있고, 전성분표에 향료가 없어요',
+      '비누 성분 대신 순한 계면활성제(글루코사이드 계열)를 쓴 제품이에요',
+    ],
+    pitch: {
+      type: { foam: '처음부터 거품으로 나와서 따로 거품을 낼 필요가 없어요' },
+      skin: {
+        sensitive: '전성분표에 향료가 없고, 민감한 피부에도 순했다는 평이 많아요',
+        dry: '세안 후 당기지 않고 촉촉하다는 평이 많아요',
+        combo: '부드럽게 세정되고 속당김이 없다는 평이 많아요',
+      },
+      feel: { mild: '약산성 클렌저라는 평이 많고, 촘촘한 거품으로 부드럽게 씻겨요' },
+    },
+    caution: ['진한 화장은 이것만으로 다 지워지지 않아요. 오일이나 밤으로 먼저 지워 주세요'],
+    voices: ['거품이 부드럽고 풍성해요', '세안 후 당기지 않아요', '민감한 피부에도 순해요'],
+    source: AMORE(68370),
+    checked: CHECKED,
+  },
+  {
+    id: 'innisfree-greentea-foam',
+    item: 'cleanser',
+    brand: '이니스프리',
+    name: '그린티 아미노 수분 클렌징 폼',
+    search: '이니스프리 그린티 아미노 수분 클렌징폼',
+    must: ['이니스프리', '그린티', '아미노', '클렌징폼'],
+    not: SET,
+    fits: { type: ['foam'], skin: ['combo', 'dry'] },
+    facts: [
+      '전성분에 아미노산 성분과 녹차추출물, 히알루론산, 세라마이드가 들어 있어요',
+      '손에 덜어 거품을 내서 쓰는 150g 튜브형 폼이에요',
+      '제조사가 밝힌 권장 피부: 모든 피부',
+    ],
+    pitch: {
+      type: { foam: '손으로 거품을 내서 쓰는 기본 폼 클렌저예요' },
+      skin: {
+        combo: '노폐물은 씻기고 당김은 적다는 평이 많아요',
+        dry: '세안 후 당기지 않고 촉촉하다는 평이 많아요',
+      },
+    },
+    warn: {
+      skin: { sensitive: FRAGRANCE },
+      feel: { mild: '약산성 표시는 확인하지 못했어요' },
+    },
+    caution: ['향료가 들어 있어요'],
+    voices: ['세안 후 당기지 않아요', '순하게 씻겨요', '가격이 부담 없어요'],
+    source: AMORE(57038),
+    checked: CHECKED,
+  },
+  {
+    id: 'innisfree-volcanic-foam',
+    item: 'cleanser',
+    brand: '이니스프리',
+    name: '화산송이 모공 바하 클렌징 폼',
+    search: '이니스프리 화산송이 모공 바하 클렌징 폼',
+    must: ['이니스프리', '화산송이', '바하', '클렌징폼'],
+    not: [...SET, '대용량'],
+    fits: { type: ['foam'], skin: ['oily', 'combo'], feel: ['deep'] },
+    avoid: { feel: ['mild'], skin: ['sensitive'] },
+    facts: [
+      '전성분에 살리실릭애씨드(BHA, 0.5%)와 카올린, 화산송이 가루가 들어 있어요',
+      '손에 덜어 거품을 내서 쓰는 150g 튜브형 폼이에요',
+      '향료가 들어 있어요',
+    ],
+    pitch: {
+      type: { foam: '손으로 거품을 내서 쓰는 폼 클렌저예요' },
+      skin: {
+        oily: '모공 속 피지를 겨냥한 클렌저라 번들거리는 피부에 맞아요',
+        combo: '번들거리는 T존을 개운하게 씻는 데 맞아요',
+      },
+      feel: { deep: '풍성한 거품으로 모공 피지까지 개운하게 씻긴다는 평이 많아요' },
+    },
+    caution: ['건조한 피부는 매일 쓰면 당길 수 있어요'],
+    voices: ['거품이 풍성해요', '개운하게 씻겨요', '생각보다 당기지 않아요'],
+    source: AMORE(57013),
+    checked: CHECKED,
+  },
+  {
+    id: 'innisfree-appleseed-oil',
+    item: 'cleanser',
+    brand: '이니스프리',
+    name: '애플씨드 클렌징 오일',
+    search: '이니스프리 애플씨드 클렌징 오일',
+    must: ['이니스프리', '애플씨드', '클렌징오일'],
+    not: SET,
+    fits: { type: ['oil'], skin: ['dry', 'combo'] },
+    facts: [
+      '마른 손, 마른 얼굴에 펴 발라 화장을 녹인 뒤 물로 유화해 헹구는 150ml 오일이에요',
+      '전성분에 사과씨오일이 들어 있어요',
+      '향료가 들어 있어요',
+    ],
+    pitch: {
+      type: { oil: '묽은 오일이라 화장이 빨리 녹고 물에 금방 유화된다는 평이 많아요' },
+      skin: {
+        dry: '헹군 뒤에도 촉촉하다는 평이 많아요',
+        combo: '모공 노폐물까지 지워진다는 평이 많아요',
+      },
+    },
+    warn: {
+      skin: { sensitive: FRAGRANCE },
+    },
+    caution: ['물기 있는 손으로 쓰면 잘 녹지 않아요', '향료가 들어 있어요'],
+    voices: ['화장이 빨리 녹아요', '헹군 뒤 촉촉해요', '가격이 부담 없어요'],
+    source: AMORE(57936),
+    checked: CHECKED,
+  },
+  {
+    id: 'innisfree-black-volcanic-oil',
+    item: 'cleanser',
+    brand: '이니스프리',
+    name: '블랙 화산송이 파하 모공 클렌징 오일',
+    search: '이니스프리 블랙 화산송이 파하 모공 클렌징 오일',
+    must: ['이니스프리', '블랙', '화산송이', '클렌징오일'],
+    not: SET,
+    fits: { type: ['oil'], skin: ['oily', 'combo'], feel: ['deep'] },
+    avoid: { skin: ['sensitive'] },
+    facts: [
+      '전성분에 숯가루, 화산송이 가루, 살리실릭애씨드가 들어 있어요',
+      '마른 손, 마른 얼굴에 쓰는 200ml 클렌징 오일이에요',
+      '향료와 향 성분(리모넨, 리날룰 등)이 들어 있어요',
+    ],
+    pitch: {
+      type: { oil: '가벼운 오일이라 빨리 유화되고 헹굼이 깔끔하다는 평이 많아요' },
+      skin: {
+        oily: '블랙헤드와 모공 노폐물을 겨냥한 오일이에요',
+        combo: '번들거리는 코와 이마를 집중해서 씻기 좋다는 평이 많아요',
+      },
+      feel: { deep: '모공 노폐물까지 깔끔하게 지워진다는 평이 많아요' },
+    },
+    caution: ['향이 있는 제품이라 무향을 찾으시면 맞지 않아요'],
+    voices: ['빨리 유화돼요', '모공 노폐물이 깔끔하게 지워져요', '헹군 뒤 당기지 않아요'],
+    source: AMORE(69978),
+    checked: CHECKED,
+  },
+  {
+    id: 'innisfree-greentea-water',
+    item: 'cleanser',
+    brand: '이니스프리',
+    name: '그린티 아미노 수분 클렌징 워터',
+    search: '이니스프리 그린티 아미노 수분 클렌징 워터',
+    must: ['이니스프리', '그린티', '클렌징워터'],
+    not: SET,
+    fits: { type: ['water'], skin: ['dry', 'combo', 'oily'], feel: ['mild'] },
+    facts: [
+      '화장솜에 적셔 닦아 내는 320ml 클렌징 워터예요',
+      '전성분에 아미노산 성분과 녹차추출물이 들어 있어요',
+      '향료와 향 성분(리날룰, 리모넨)이 들어 있어요',
+    ],
+    pitch: {
+      type: { water: '가벼운 물 제형이라 포인트 화장까지 닦인다는 평이 많아요' },
+      skin: {
+        dry: '닦은 뒤에도 촉촉하다는 평이 많아요',
+        combo: '가볍게 닦여 바쁜 아침에도 쓰기 좋아요',
+        oily: '기름기 없는 물 제형이에요',
+      },
+      feel: { mild: '문지르지 않고 닦아 내는 방식이라 자극이 적다는 평이 많아요' },
+    },
+    warn: {
+      skin: { sensitive: FRAGRANCE },
+    },
+    caution: ['진한 화장이나 워터프루프는 여러 번 닦아야 할 수 있어요'],
+    voices: ['포인트 화장도 잘 지워져요', '닦은 뒤 촉촉해요'],
+    source: AMORE(57039),
+    checked: CHECKED,
+  },
+  {
+    id: 'mamonde-mint-balm',
+    item: 'cleanser',
+    brand: '마몽드',
+    name: '민트 포어 클리어 클렌징밤',
+    search: '마몽드 민트 포어 클리어 클렌징밤',
+    must: ['마몽드', '민트', '포어', '클렌징밤'],
+    not: SET,
+    fits: { type: ['balm'], skin: ['combo', 'oily'], feel: ['deep'] },
+    facts: [
+      '마른 얼굴에 마사지해 화장을 녹이고 물로 유화해 헹구는 100ml 클렌징 밤이에요',
+      '전성분에 콘민트잎추출물과 살리실릭애씨드가 들어 있어요',
+      '향료가 들어 있어요',
+    ],
+    pitch: {
+      type: { balm: '부드럽게 녹아서 워터프루프 화장도 지워진다는 평이 많아요' },
+      skin: {
+        combo: '모공 고민이 있는 복합성 피부가 많이 쓴다는 평이 있어요',
+        oily: '헹군 뒤 산뜻하다는 평이 많아요',
+      },
+      feel: { deep: '모공 클렌징을 내세운 밤이라 개운하게 마무리돼요' },
+    },
+    warn: {
+      skin: { sensitive: FRAGRANCE },
+    },
+    caution: ['민트 향이 있어 향을 싫어하시면 맞지 않을 수 있어요'],
+    voices: ['부드럽게 녹아요', '워터프루프도 잘 지워져요', '헹군 뒤 산뜻해요'],
+    source: AMORE(70391),
+    checked: CHECKED,
+  },
+];

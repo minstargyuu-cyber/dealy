@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>고민 해결 이미지 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+<style>
+  :root { --ink:#16181d; --muted:#5f6672; --faint:#9aa1ac; --line:#e9ecef; --sub:#f6f7f9; --brand:#ff5a2c; --soft:#fff1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Noto Sans KR',sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:1200px; margin:0 auto; padding:32px 16px 80px; }
+  h1 { font-size:30px; margin:0; }
+  .lead { color:var(--muted); margin:6px 0 0; }
+  .label { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:6px; background:var(--soft); color:#c2410c; }
+  .sec { margin-top:48px; }
+  .sec-h { display:flex; justify-content:space-between; align-items:flex-end; }
+  .sec-h h2 { font-size:22px; margin:0; }
+  .sec-h p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  .note { font-size:12px; color:var(--brand); font-weight:700; border:1px dashed var(--brand); border-radius:8px; padding:4px 10px; }
+  .strip { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:16px; }
+  .p img { width:100%; aspect-ratio:1; object-fit:contain; border:1px solid var(--line); border-radius:14px; background:#fff; }
+  .p .tag { font-size:11px; color:#c2410c; font-weight:700; margin-top:8px; display:block; }
+  .p b { display:block; font-size:13px; font-weight:500; line-height:1.4; margin-top:2px; }
+  .p span.pr { font-size:15px; font-weight:700; }
+  .pin { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-top:16px; }
+  .pin-side { display:grid; gap:16px; }
+  .cover { position:relative; border-radius:22px; overflow:hidden; min-height:200px; display:flex; align-items:flex-end; color:#fff; }
+  .cover img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cover::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.65)); }
+  .cover .t { position:relative; z-index:1; padding:22px; }
+  .cover .t .label { background:rgba(255,255,255,.92); }
+  .cover .t h3 { margin:10px 0 4px; font-size:24px; line-height:1.35; }
+  .cover .t p { margin:0; font-size:13px; opacity:.9; }
+  .cover.big { min-height:416px; }
+  .cover.big h3 { font-size:30px; }
+  .bcover { border-radius:22px; padding:22px; min-height:200px; display:grid; grid-template-columns:1fr auto; gap:12px; align-items:end; }
+  .bcover h3 { margin:10px 0 4px; font-size:22px; line-height:1.35; }
+  .bcover p { margin:0; font-size:13px; color:var(--muted); }
+  .bcover .imgs { display:flex; gap:8px; }
+  .bcover .imgs img { width:96px; height:96px; object-fit:contain; background:#fff; border-radius:14px; }
+  .bcover.big { min-height:416px; grid-template-columns:1fr; align-content:space-between; }
+  .bcover.big .imgs img { width:150px; height:150px; }
+  .tabs { display:flex; gap:8px; margin-top:16px; }
+  .chip { padding:7px 14px; border-radius:999px; background:var(--sub); font-size:13px; color:var(--muted); }
+  .chip.on { background:var(--ink); color:#fff; font-weight:700; }
+  .feed { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:20px; }
+  .post img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px; }
+  .post .meta { display:flex; gap:6px; align-items:center; margin-top:12px; font-size:12px; color:var(--faint); }
+  .post h4 { margin:6px 0 4px; font-size:17px; line-height:1.4; }
+  .post p { margin:0; font-size:13px; color:var(--muted); }
+  .new { font-size:10px; font-weight:700; color:#fff; background:var(--brand); border-radius:4px; padding:1px 5px; }
+  .ab { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+  .ab h5 { margin:0 0 8px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>고민 해결</h1>
+  <p class="lead">고민을 고르면 필요한 제품을 이유와 함께 골라 드려요</p>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2>요즘 인기 고민 해결템</h2><p>글에 나온 상품 중 많이 눌린 순 · 사진은 쿠팡 실제 상품</p></div><span class="note">① 실제 상품 사진</span></div>
+    <div class="strip">
+      <div class="p"><img src="https://thumbnail11.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/2026/09/10/7/7/ce512298-9be6-447c-ab11-3cbcd8c346d2.jpg" referrerpolicy="no-referrer"><span class="tag">크리스마스 연인 선물</span><b>Apple 에어팟 5</b><span class="pr">199,000원</span></div>
+      <div class="p"><img src="https://t5a.coupangcdn.com/thumbnails/remote/512x512ex/image/vendor_inventory/ba0e/16bc2f2d2830420a4a21ace1394248995ded4eac11e4253ff5a27d71c8bd.png" referrerpolicy="no-referrer"><span class="tag">전기장판 vs 전기요</span><b>알러지케어 차렵이불</b><span class="pr">55,090원</span></div>
+      <div class="p"><img src="https://t3a.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg" referrerpolicy="no-referrer"><span class="tag">겨울 가려움</span><b>세타필 보습 로션</b><span class="pr">12,360원</span></div>
+      <div class="p"><img src="https://thumbnail7.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/617597865732-0dc251e8-a459-4035-81c0-ff0030e71604.png" referrerpolicy="no-referrer"><span class="tag">욕실이 추워요</span><b>미니 온풍기</b><span class="pr">29,800원</span></div>
+      <div class="p"><img src="https://t2a.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg" referrerpolicy="no-referrer"><span class="tag">크리스마스 연인 선물</span><b>에스트라 크림</b><span class="pr">31,000원</span></div>
+      <div class="p"><img src="https://t5c.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/1739905866850695-52c0e620-29f6-47c8-9f08-66f8f62b67e7.jpg" referrerpolicy="no-referrer"><span class="tag">연말 홈파티</span><b>쿠쿠 전자레인지</b><span class="pr">54,100원</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2>이번 시즌 에디터 추천</h2><p>시즌마다 3개 고정 · 큰 표지 1 + 작은 표지 2</p></div><span class="note">② 표지 = 분위기 사진(A안)</span></div>
+    <div class="pin">
+      <div class="cover big"><img class="bg" src="https://images.unsplash.com/photo-1652363039193-295108c9251b?w=1200&q=80&fit=crop"><div class="t"><span class="label">선물 · 5만~50만 원</span><h3>크리스마스 연인 선물,<br>플스부터 화장품까지 현실 추천</h3><p>DEALY. 에디터 · 읽는 데 4분 · 장단점 비교표 포함</p></div></div>
+      <div class="pin-side">
+        <div class="cover"><img class="bg" src="https://images.unsplash.com/photo-1674475760615-73cb0da3796a?w=800&q=80&fit=crop"><div class="t"><span class="label">겨울나기</span><h3>전기장판 vs 전기요,<br>우리 집엔 뭐가 맞을까</h3></div></div>
+        <div class="cover"><img class="bg" src="https://images.unsplash.com/photo-1601065732058-029db52c86b4?w=800&q=80&fit=crop"><div class="t"><span class="label">겨울나기</span><h3>겨울만 되면 몸이 가렵다면?</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2>같은 글, 표지 B안</h2><p>분위기 사진 대신 색 배경 + 실제 상품 사진</p></div><span class="note">B안 비교용</span></div>
+    <div class="pin">
+      <div class="bcover big" style="background:#fff1ea"><div><span class="label">선물 · 5만~50만 원</span><h3 style="font-size:30px">크리스마스 연인 선물,<br>플스부터 화장품까지 현실 추천</h3><p>DEALY. 에디터 · 읽는 데 4분 · 장단점 비교표 포함</p></div><div class="imgs"><img src="https://thumbnail11.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/2026/09/10/7/7/ce512298-9be6-447c-ab11-3cbcd8c346d2.jpg" referrerpolicy="no-referrer"><img src="https://t2a.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg" referrerpolicy="no-referrer"></div></div>
+      <div class="pin-side">
+        <div class="bcover" style="background:#eaf1ff"><div><span class="label">겨울나기</span><h3>전기장판 vs 전기요,<br>우리 집엔 뭐가 맞을까</h3></div><div class="imgs"><img src="https://t5a.coupangcdn.com/thumbnails/remote/512x512ex/image/vendor_inventory/ba0e/16bc2f2d2830420a4a21ace1394248995ded4eac11e4253ff5a27d71c8bd.png" referrerpolicy="no-referrer"></div></div>
+        <div class="bcover" style="background:#e8f7f0"><div><span class="label">겨울나기</span><h3>겨울만 되면 몸이 가렵다면?</h3></div><div class="imgs"><img src="https://t3a.coupangcdn.com/thumbnails/remote/512x512ex/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg" referrerpolicy="no-referrer"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><div><h2>새 글 · 매주 업데이트</h2><p>최신 글이 위로 · 썸네일은 분위기 사진</p></div><span class="note">③ 피드 썸네일</span></div>
+    <div class="tabs"><span class="chip on">전체</span><span class="chip">겨울나기</span><span class="chip">선물</span><span class="chip">먹거리</span><span class="chip">뷰티</span><span class="chip">집안일</span></div>
+    <div class="feed">
+      <div class="post"><img src="https://images.unsplash.com/photo-1593465713677-e078861911d7?w=800&q=80&fit=crop"><div class="meta"><span class="new">NEW</span>겨울나기 · 11.21</div><h4>욕실이 너무 추워요, 샤워 전 5분 난방템</h4><p>욕실 히터·온풍기·발매트 장단점 비교</p></div>
+      <div class="post"><img src="https://images.unsplash.com/photo-1763976431914-5bebc66eb166?w=800&q=80&fit=crop"><div class="meta">겨울나기 · 11.21</div><h4>외풍 막고 난방비 줄이는 방법</h4><p>문풍지, 단열 뽁뽁이, 암막 커튼</p></div>
+      <div class="post"><img src="https://images.unsplash.com/photo-1496389164152-053867affa71?w=800&q=80&fit=crop"><div class="meta">겨울나기 · 11.21</div><h4>손발이 꽁꽁, 수족냉증 겨울템</h4><p>수면양말, 발난로, 핫팩</p></div>
+      <div class="post"><img src="https://images.unsplash.com/photo-1669130183473-3a4c8524082f?w=800&q=80&fit=crop"><div class="meta">먹거리 · 11.21</div><h4>연말 홈파티, 차리기 쉬운 먹거리</h4><p>밀키트, 케이크, 와인 안주</p></div>
+      <div class="post"><img src="https://images.unsplash.com/photo-1746718547557-1a0e05bed94b?w=800&q=80&fit=crop"><div class="meta">먹거리 · 11.21</div><h4>추운 날 든든한 겨울 보양 간편식</h4><p>곰탕·삼계탕 간편식, 귤 박스</p></div>
+      <div class="post"><img src="../../public/images/gift-box.jpg"><div class="meta">선물 · 11.21</div><h4>설 앞두고 부모님 선물, 5만·10만 원대</h4><p>홍삼, 한우, 과일 세트</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

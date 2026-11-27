@@ -1,0 +1,19 @@
+# 의존성·빌드 결과
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# 열쇠 (절대 올리지 않는다)
+.env
+.env.local
+
+# 쿠팡에서 받아 쌓는 자료. 서버의 디스크에 두고, 첫 배포 때 한 번 올린다
+# (매 10분 바뀌므로 git에 두면 커밋마다 3.5MB 변경으로 잡힌다)
+data/
+
+# 작업 전 원본 이미지 (배포에 쓰이지 않는다)
+public/images/*/_before/
+
+# 로컬 도구
+sec-edgar-설정.ps1

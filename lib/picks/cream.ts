@@ -1,0 +1,192 @@
+import { AMORE } from './amore';
+import type { Pick } from './types';
+
+const CHECKED = '2026-11-17';
+
+/** 크림: 질문 id는 concern / skin / texture / budget */
+export const creamPicks: Pick[] = [
+  {
+    id: 'illiyoon-hyaluron',
+    item: 'cream',
+    brand: '일리윤',
+    name: '히알루론 모이스춰 수분크림',
+    search: '일리윤 히알루론 모이스춰 수분크림',
+    must: ['일리윤', '히알루론', '수분크림'],
+    not: ['세트', '기획'],
+    fits: { concern: ['moisture'], skin: ['dry', 'combo'], texture: ['gel'] },
+    avoid: { texture: ['rich'] },
+    facts: [
+      '전성분에 히알루론산(소듐하이알루로네이트)이 들어 있어요',
+      '얼굴과 몸에 함께 쓰는 크림이에요',
+      '제조사가 밝힌 권장 피부: 모든 피부, 건성',
+    ],
+    pitch: {
+      concern: { moisture: '수분을 채우는 데 집중한 크림이라 "하루 종일 촉촉하게"에 맞아요' },
+      skin: {
+        dry: '제조사가 건성 피부용으로 안내하는 제품이에요',
+        combo: '유분보다 수분 위주라 번들거리는 부위에도 부담이 적어요',
+      },
+      texture: { gel: '젤과 크림 사이의 가벼운 제형으로, 빨리 스며든다는 평이 많아요' },
+    },
+    warn: {
+      skin: { sensitive: '향료가 들어 있어요. 향에 예민하시면 먼저 소량으로 확인해 보세요' },
+    },
+    caution: ['아주 건조한 피부에는 이것만으로 보습이 모자란다는 의견이 있어요'],
+    voices: ['끈적이지 않고 빨리 스며들어요', '화장 전에 발라도 밀리지 않아요', '가격에 비해 양이 넉넉해요'],
+    source: AMORE(20447),
+    checked: CHECKED,
+  },
+  {
+    id: 'illiyoon-ceramide',
+    item: 'cream',
+    brand: '일리윤',
+    name: '세라마이드 아토 집중크림',
+    search: '일리윤 세라마이드 아토 집중크림',
+    must: ['일리윤', '세라마이드', '집중크림'],
+    not: ['세트', '기획', '로션'],
+    fits: { concern: ['moisture', 'calm'], skin: ['dry', 'sensitive'], texture: ['rich'] },
+    avoid: { texture: ['gel'], skin: ['oily'] },
+    facts: [
+      '전성분에 세라마이드 성분과 마데카소사이드, 스쿠알란이 들어 있어요',
+      '전성분표에 향료가 없어요',
+      '얼굴, 팔, 다리처럼 건조한 부위에 넓게 쓰는 크림이에요',
+    ],
+    pitch: {
+      concern: {
+        moisture: '건조한 부위를 집중해서 덮어 주는 보습 크림이에요',
+        calm: '제조사가 민감한 피부를 위해 만들었다고 소개하는 제품이에요',
+      },
+      skin: {
+        dry: '당기는 피부에 수분이 날아가지 않게 덮어 주는 타입이에요',
+        sensitive: '전성분표에 향료가 없어 향에 예민한 분도 고르기 쉬워요',
+      },
+      texture: { rich: '도톰한 크림인데 끈적임 없이 흡수된다는 평이 많아요' },
+    },
+    caution: ['얼굴 전용이 아니라 몸에도 쓰는 대용량 제품이에요', '번들거림이 고민인 피부에는 무거울 수 있어요'],
+    voices: ['끈적이지 않고 흡수돼요', '예민한 피부에도 편안했어요', '향이 은은해요'],
+    source: AMORE(65577),
+    checked: CHECKED,
+  },
+  {
+    id: 'aestura-atobarrier',
+    item: 'cream',
+    brand: '에스트라',
+    name: '아토베리어365 크림',
+    search: '에스트라 아토베리어365 크림',
+    must: ['에스트라', '아토베리어', '크림'],
+    not: ['세트', '기획', '플러스', '수딩', '미스트', '로션', '하이드로'],
+    fits: { concern: ['calm', 'moisture'], skin: ['sensitive', 'dry', 'combo'], texture: ['rich'] },
+    avoid: { texture: ['gel'] },
+    facts: [
+      '전성분에 세라마이드, 콜레스테롤, 스쿠알란, 알란토인이 들어 있어요',
+      '아침저녁 얼굴에 바르는 크림이에요 (80ml 기준)',
+      '아모레몰 구매자 중 건성이 32%, 복합성이 31%예요',
+    ],
+    pitch: {
+      concern: {
+        calm: '보습 성분 위주로 채운 크림이라 예민한 피부를 편안하게 하려는 분께 맞아요',
+        moisture: '속당김을 채워 준다는 평이 많은 보습 크림이에요',
+      },
+      skin: {
+        sensitive: '예민한 피부도 편안했다는 평이 많아요',
+        dry: '구매자 셋 중 한 명이 건성 피부예요',
+        combo: '구매자 셋 중 한 명이 복합성 피부예요',
+      },
+      texture: { rich: '크림 제형이지만 가볍게 흡수된다는 평이 많아요' },
+    },
+    caution: ['가벼운 젤 타입을 원하시면 답답하게 느껴질 수 있어요'],
+    voices: ['속건조가 채워져요', '가볍게 흡수돼요', '예민한 피부에도 편안해요'],
+    source: AMORE(60892),
+    checked: CHECKED,
+  },
+  {
+    id: 'laneige-gel',
+    item: 'cream',
+    brand: '라네즈',
+    name: '워터뱅크 블루 히알루로닉 젤 크림',
+    search: '라네즈 워터뱅크 블루 히알루로닉 젤 크림',
+    must: ['라네즈', '워터뱅크', '젤크림'],
+    not: ['세트', '기획', '리필'],
+    fits: { concern: ['moisture'], skin: ['oily', 'combo'], texture: ['gel'] },
+    avoid: { texture: ['rich'], skin: ['dry'] },
+    facts: [
+      '제조사가 "번들거리는 지성 피부에 끈적임 없이 수분을 채우는 크림"으로 소개해요',
+      '전성분에 히알루론산 성분이 들어 있어요',
+      '아모레몰 구매자 중 수분 부족 지성이 34%, 복합성이 27%예요',
+    ],
+    pitch: {
+      concern: { moisture: '유분은 줄이고 수분을 채우는 데 맞춘 크림이에요' },
+      skin: {
+        oily: '제조사가 지성 피부용으로 안내하는 제품이에요',
+        combo: '번들거리는 부위에도 끈적임이 적다는 평이 많아요',
+      },
+      texture: { gel: '산뜻한 젤 타입으로, 빨리 흡수된다는 평이 많아요' },
+    },
+    warn: {
+      skin: { sensitive: '향료가 들어 있어요. 향에 예민하시면 먼저 소량으로 확인해 보세요' },
+    },
+    caution: ['건조한 피부에는 보습이 가볍게 느껴질 수 있어요'],
+    voices: ['끈적임 없이 속건조가 채워져요', '화장이 잘 붙어요'],
+    source: AMORE(59974),
+    checked: CHECKED,
+  },
+  {
+    id: 'laneige-intensive',
+    item: 'cream',
+    brand: '라네즈',
+    name: '워터뱅크 블루 히알루로닉 인텐시브 크림',
+    search: '라네즈 워터뱅크 블루 히알루로닉 인텐시브 크림',
+    must: ['라네즈', '워터뱅크', '인텐시브'],
+    not: ['세트', '기획', '리필'],
+    fits: { concern: ['moisture'], skin: ['dry'], texture: ['rich'] },
+    avoid: { texture: ['gel'], skin: ['oily'] },
+    facts: [
+      '제조사가 "아주 건조한 피부를 위한 크림"으로 소개해요',
+      '전성분에 세라마이드, 스쿠알란, 히알루론산 성분이 들어 있어요',
+      '아모레몰 구매자 중 건성과 극건성이 합쳐 40%예요',
+    ],
+    pitch: {
+      concern: { moisture: '수분을 채운 뒤 덮어 주는 힘이 센 크림이에요' },
+      skin: { dry: '제조사가 아주 건조한 피부용으로 안내하는 제품이에요' },
+      texture: { rich: '꾸덕한 제형이지만 빨리 흡수된다는 평이 많아요' },
+    },
+    warn: {
+      skin: { sensitive: '향료가 들어 있어요. 향에 예민하시면 먼저 소량으로 확인해 보세요' },
+    },
+    caution: ['번들거림이 고민인 피부에는 무거울 수 있어요'],
+    voices: ['오래 촉촉해요', '보호막을 씌운 느낌이에요'],
+    source: AMORE(59972),
+    checked: CHECKED,
+  },
+  {
+    id: 'sulwhasoo-firming',
+    item: 'cream',
+    brand: '설화수',
+    name: '탄력크림 EX',
+    search: '설화수 탄력크림',
+    must: ['설화수', '탄력', '크림'],
+    not: ['세트', '기획', '3종', '2종', '자음생', '샘플'],
+    fits: { concern: ['firm'], skin: ['dry', 'combo'], texture: ['rich'] },
+    avoid: { texture: ['gel'] },
+    facts: [
+      '전성분에 구기자, 대추 추출물 같은 한방 원료가 들어 있어요',
+      '아침저녁 얼굴과 목에 바르는 크림이에요',
+      '아모레몰 구매자 중 복합성이 37%, 건성이 33%예요',
+    ],
+    pitch: {
+      concern: { firm: '이름 그대로 탄력 관리를 내세운 크림이고, 쓰는 분들도 탄력을 가장 많이 말해요' },
+      skin: {
+        dry: '건조한 피부에도 편안했다는 평이 많아요',
+        combo: '구매자 중 복합성 피부가 가장 많아요',
+      },
+      texture: { rich: '쫀쫀한 제형인데 끈적임 없이 흡수된다는 평이 많아요' },
+    },
+    warn: {
+      skin: { sensitive: '향료가 들어 있고 인삼 향이 나요. 향에 예민하시면 확인해 보세요' },
+    },
+    caution: ['인삼 향이 있어 향을 싫어하시면 맞지 않을 수 있어요', '다른 후보보다 가격대가 높아요'],
+    voices: ['쫀쫀하게 발려요', '오래 촉촉해요', '선물용으로 좋아요'],
+    source: AMORE(63914),
+    checked: CHECKED,
+  },
+];
