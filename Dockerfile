@@ -9,6 +9,10 @@ FROM node:24-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# 사이트 주소는 빌드 때 박힌다 (sitemap.xml·robots.txt·공유 미리보기가 정적으로 만들어진다).
+# 도메인을 연결한 뒤에는 fly.toml 의 값을 바꾸고 다시 fly deploy 해야 반영된다
+ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 # 빌드 때는 쿠팡 열쇠가 없다. 상품이 들어가는 쪽은 10분마다 다시 그려지므로
 # 배포 직후 저장본을 읽어 제대로 채워진다
 RUN npm run build
