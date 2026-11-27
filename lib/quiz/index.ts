@@ -4,6 +4,7 @@ import { homeItems } from './items/home';
 import { homeItems2 } from './items/home2';
 import { giftItems } from './items/gift';
 import { healthItems } from './items/health';
+import { fitnessItems } from './items/fitness';
 import { digitalItems } from './items/digital';
 import { CATEGORIES, type Answers, type Category, type Item, type Option, type Question } from './types';
 
@@ -16,6 +17,7 @@ export const ALL_ITEMS: Item[] = [
   ...homeItems2,
   ...giftItems,
   ...healthItems,
+  ...fitnessItems,
   ...digitalItems,
 ];
 

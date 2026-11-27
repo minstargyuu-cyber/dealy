@@ -88,8 +88,8 @@ export const CATEGORIES: Record<Category, { name: string; description: string }>
     description: '받는 분과 상황, 예산에 맞는 선물을 골라 드려요.',
   },
   health: {
-    name: '건강 · 영양제',
-    description: '드실 분과 먹는 방식에 맞는 영양제를 골라 드려요.',
+    name: '건강 · 헬스',
+    description: '영양제부터 단백질 보충제, 홈트 기구까지 쓰임새에 맞게 골라 드려요.',
   },
   digital: {
     name: '노트북 · 게이밍',

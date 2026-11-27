@@ -20,9 +20,9 @@ const p = (over: Partial<Product>): Product => ({
 });
 
 describe('품목 데이터', () => {
-  it('38개 품목, slug 유일', () => {
-    expect(ALL_ITEMS).toHaveLength(38);
-    expect(new Set(ALL_ITEMS.map((i) => i.slug)).size).toBe(38);
+  it('43개 품목, slug 유일', () => {
+    expect(ALL_ITEMS).toHaveLength(43);
+    expect(new Set(ALL_ITEMS.map((i) => i.slug)).size).toBe(43);
   });
 
   it('게이밍 키보드: 자석축을 고르면 자석축이 위로, 키캡만 파는 상품은 빠진다', () => {
