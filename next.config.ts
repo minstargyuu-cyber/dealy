@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 import path from 'node:path';
 
 const nextConfig: NextConfig = {
+  // 배포용: 필요한 파일만 모은 작은 서버를 만든다 (.next/standalone)
+  output: 'standalone',
   // 집 폴더(C:\Users\...)에 남아 있는 package-lock.json 때문에 Next 가 프로젝트 바깥을
   // 작업 폴더로 짐작한다. 그러면 배포할 때 필요한 파일이 빠질 수 있으므로 이 폴더로 못 박는다
   outputFileTracingRoot: path.join(__dirname),
