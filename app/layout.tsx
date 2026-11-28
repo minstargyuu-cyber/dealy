@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_KR } from 'next/font/google';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import NavTabs from '@/components/NavTabs';
+import SavedLink from '@/components/SavedLink';
 import Wordmark from '@/components/Wordmark';
 import { DISCLOSURE, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Icon name="search" size={18} />
             <input name="q" type="search" placeholder="선크림, 노트북, 부모님 선물을 검색해 보세요" aria-label="상품 검색" />
           </form>
+          <SavedLink />
           <Link href="/ai" className="header-cta">
             AI 맞춤 추천
           </Link>
