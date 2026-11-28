@@ -1,4 +1,5 @@
 import PriceSpark from '@/components/PriceSpark';
+import SaveButton from '@/components/SaveButton';
 import ProductLink from '@/components/ProductLink';
 import type { Product } from '@/lib/recommend/filter';
 
@@ -20,7 +21,9 @@ type Props = {
 /** 쿠팡 실제 상품 카드 (사진 · 배지 · 이름 · 가격) */
 export default function ProductCard({ product: p, slug, rank, badge, badgeClass, meta, spark }: Props) {
   return (
-    <ProductLink href={p.url} slug={slug} productId={p.id} rank={rank} className="card">
+    // 하트는 링크 바깥에 둔다. 안에 넣으면 누를 때마다 쿠팡으로 나간다
+    <span className="card-wrap">
+      <ProductLink href={p.url} slug={slug} productId={p.id} rank={rank} className="card">
       <span className="card-img">
         {/* 쿠팡이 준 실제 상품 이미지 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,6 +37,8 @@ export default function ProductCard({ product: p, slug, rank, badge, badgeClass,
         {p.isRocket && <span className="card-rocket">로켓배송</span>}
       </span>
       {spark && <PriceSpark id={p.id} />}
-    </ProductLink>
+      </ProductLink>
+      <SaveButton product={p} />
+    </span>
   );
 }

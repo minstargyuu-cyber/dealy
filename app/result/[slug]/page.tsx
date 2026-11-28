@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import PriceChart from '@/components/PriceChart';
+import SaveButton from '@/components/SaveButton';
 import ProductLink from '@/components/ProductLink';
 import { priceHistory } from '@/lib/coupang/price-history';
 import ProductList, { Meta, Photo } from '@/components/ProductList';
@@ -123,9 +124,12 @@ export default async function ResultPage(props: Props) {
               <div>
                 <h2 className="product-name">{best.name}</h2>
                 <Meta product={best} />
-                <ProductLink href={best.url} slug={slug} productId={best.id} rank={1} className="cta">
-                  제품 보러 가기
-                </ProductLink>
+                <div className="product-actions">
+                  <ProductLink href={best.url} slug={slug} productId={best.id} rank={1} className="cta">
+                    제품 보러 가기
+                  </ProductLink>
+                  <SaveButton product={best} />
+                </div>
                 <p className="price-note">가격과 재고는 바뀔 수 있어요. 구매 전에 상품 페이지에서 확인해 주세요.</p>
                 <PriceChart track={priceHistory(best.id)} />
               </div>

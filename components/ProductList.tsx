@@ -1,5 +1,6 @@
 import type { Product } from '@/lib/recommend/filter';
 import ProductLink from './ProductLink';
+import SaveButton from './SaveButton';
 
 const price = (n: number) => `${n.toLocaleString('ko-KR')}원`;
 
@@ -46,9 +47,12 @@ export default function ProductList({
           <div>
             <h3 className="product-name">{p.name}</h3>
             <Meta product={p} />
-            <ProductLink href={p.url} slug={slug} productId={p.id} rank={startRank + i} className="cta ghost">
-              제품 보러 가기
-            </ProductLink>
+            <div className="product-actions">
+              <ProductLink href={p.url} slug={slug} productId={p.id} rank={startRank + i} className="cta ghost">
+                제품 보러 가기
+              </ProductLink>
+              <SaveButton product={p} />
+            </div>
           </div>
         </li>
       ))}

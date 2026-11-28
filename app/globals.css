@@ -206,6 +206,15 @@ a.chip:hover { border-color: var(--ink); }
 .ph-box { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--subtle); color: var(--faint); font-size: 12px; outline: 1px dashed #c9ced6; outline-offset: -1px; }
 @media (min-width: 720px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; } }
 
+/* ---------- 담아두기 하트 ---------- */
+.card-wrap { position: relative; display: block; height: 100%; }
+.save-btn { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--faint); cursor: pointer; transition: color 0.15s ease, transform 0.15s ease; touch-action: manipulation; }
+.save-btn:hover { color: var(--deal); transform: scale(1.06); }
+.save-btn.on { color: var(--deal); border-color: var(--deal); }
+/* 버튼 하나만 있는 자리(추천 결과·목록)에서는 겹치지 않고 옆에 선다 */
+.product-actions { display: flex; align-items: center; gap: 10px; }
+.product-actions .save-btn { position: static; flex: none; }
+
 /* ---------- 첫 화면 ---------- */
 .home .sec { margin-top: 56px; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
