@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import NavTabs from '@/components/NavTabs';
 import SavedLink from '@/components/SavedLink';
 import Wordmark from '@/components/Wordmark';
-import { DISCLOSURE, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+import { DISCLOSURE, OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const sans = Noto_Sans_KR({ weight: ['400', '500', '700'], subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -16,7 +16,13 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
     '좋은 가격에는 이유가 있다. AI 맞춤 추천이 질문 몇 가지로 내 상황에 맞는 상품과 고른 이유를 함께 보여 드립니다.',
-  openGraph: { siteName: SITE_NAME, locale: 'ko_KR', type: 'website' },
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: 'ko_KR',
+    type: 'website',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
+  },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
