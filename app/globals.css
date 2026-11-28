@@ -9,6 +9,9 @@ h1, h2, h3, .title, .acover-text b, .concern-body b, .pc-title { text-wrap: bala
 /* 휴대폰에서 두 번 눌러 확대하는 300ms 지연을 없앤다 (확대 자체는 막지 않는다) */
 body { touch-action: manipulation; }
 :root {
+  /* 폰트 파일은 app/fonts.css 에서 프로젝트 안의 /fonts 를 가리킨다 (구글에 접속하지 않는다) */
+  --font-sans: 'Noto Sans KR';
+  --font-logo: 'Inter';
   --bg: #ffffff;
   --subtle: #f6f7f9;
   --brand-soft: #fff1ea;

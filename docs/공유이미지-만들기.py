@@ -1,23 +1,22 @@
-# DEALY. 공유 미리보기 이미지 (1200x630)
-# 폰트: Noto Sans KR (OFL). 글자를 그림으로 구워 내보내므로 폰트 파일은 배포에 포함하지 않는다.
+# DEALY. 공유 미리보기 (1200x630)
+#
+# 생각: 이 사이트가 하는 일은 "질문에 답하면 하나를 골라 준다" 이다.
+# 그래서 배너를 그리지 않고 질문지 자체를 그린다. 설명 문구보다 형태가 먼저 읽힌다.
+#
+# 색: 흰 바탕 + 먹색 글자. 브랜드 주황은 글자에 쓰지 않는다 (흰 바탕에서 3:1 뿐이라 글자로는 못 쓴다).
+#     고른 답의 채워진 동그라미와 로고의 마침표, 두 군데에만 쓴다.
+# 글꼴: Noto Sans KR 한 가족. 굵기 차이(900/700/400)로만 위계를 만든다.
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = sys.argv[1]
-OUT = sys.argv[2]
-STYLE = sys.argv[3] if len(sys.argv) > 3 else "cream"
+FONT, OUT = sys.argv[1], sys.argv[2]
 
 W, H = 1200, 630
-BRAND = (255, 90, 44)
-INK = (22, 24, 29)
-MUTED = (95, 102, 114)
-
-if STYLE == "cream":
-    BG, FG, SUB, CHIP_BG, CHIP_FG = (255, 241, 234), INK, MUTED, (255, 255, 255), BRAND
-elif STYLE == "ink":
-    BG, FG, SUB, CHIP_BG, CHIP_FG = INK, (255, 255, 255), (170, 176, 186), (40, 43, 50), (255, 160, 130)
-else:  # white
-    BG, FG, SUB, CHIP_BG, CHIP_FG = (255, 255, 255), INK, MUTED, (246, 247, 249), BRAND
+PAPER = (255, 255, 255)
+INK = (22, 24, 29)        # 흰 바탕에서 16.9:1
+MUTED = (95, 102, 114)    # 흰 바탕에서 5.6:1
+HAIR = (233, 236, 239)
+MARK = (232, 70, 26)      # brand-strong. 도형에만 쓴다
 
 
 def f(size, weight):
@@ -29,41 +28,42 @@ def f(size, weight):
     return ft
 
 
-img = Image.new("RGB", (W, H), BG)
+img = Image.new("RGB", (W, H), PAPER)
 d = ImageDraw.Draw(img)
 
-# 브랜드 색 띠 (왼쪽)
-d.rectangle([0, 0, 14, H], fill=BRAND)
-
-PAD = 86
-logo = f(40, 900)
-big = f(86, 800)
-mid = f(38, 500)
-chip_f = f(27, 600)
+L = 96
+wordmark = f(32, 900)
+question = f(78, 800)
+answer = f(38, 500)
+answer_on = f(38, 700)
+foot = f(27, 400)
 
 # 로고
-d.text((PAD, 74), "DEALY", font=logo, fill=FG)
-lw = d.textlength("DEALY", font=logo)
-d.text((PAD + lw + 2, 74), ".", font=logo, fill=BRAND)
+d.text((L, 70), "DEALY", font=wordmark, fill=INK)
+d.text((L + d.textlength("DEALY", font=wordmark) + 2, 70), ".", font=wordmark, fill=MARK)
 
-# 큰 글씨
-y = 186
-for line in ["뭘 사야 할지", "모르겠다면"]:
-    d.text((PAD, y), line, font=big, fill=FG)
-    y += 104
+# 질문
+d.text((L, 158), "뭘 사야 할지 모르겠다면?", font=question, fill=INK)
 
-# 설명
-d.text((PAD, y + 26), "AI가 질문 몇 개로 골라 드려요", font=mid, fill=SUB)
+# 답 두 개 — 아래쪽이 골라진 상태
+rows = [
+    ("검색하고 비교하다 한참", False),
+    ("질문 5개 답하고 1분", True),
+]
+y = 300
+for label, picked in rows:
+    cx, cy = L + 20, y + 30
+    if picked:
+        d.ellipse([cx - 19, cy - 19, cx + 19, cy + 19], fill=MARK)
+        d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=PAPER)
+        d.text((L + 60, y + 6), label, font=answer_on, fill=INK)
+    else:
+        d.ellipse([cx - 19, cy - 19, cx + 19, cy + 19], outline=(186, 193, 202), width=3)
+        d.text((L + 60, y + 6), label, font=answer, fill=MUTED)
+    y += 86
 
-# 칩
-x = PAD
-cy = H - 128
-for label in ["질문 5개면 끝", "고른 이유까지", "매일 가격 기록"]:
-    tw = d.textlength(label, font=chip_f)
-    w = tw + 44
-    d.rounded_rectangle([x, cy, x + w, cy + 56], radius=28, fill=CHIP_BG)
-    d.text((x + 22, cy + 13), label, font=chip_f, fill=CHIP_FG)
-    x += w + 14
+# 바닥 — 구분선은 두지 않는다. 여백만으로 충분하다
+d.text((L, H - 104), "답하면 상품 하나와, 왜 그걸 골랐는지까지 알려 드려요", font=foot, fill=MUTED)
 
-img.save(OUT, quality=92)
+img.save(OUT, quality=95)
 print("saved", OUT, img.size)

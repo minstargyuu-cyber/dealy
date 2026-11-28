@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Noto_Sans_KR } from 'next/font/google';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import NavTabs from '@/components/NavTabs';
 import SavedLink from '@/components/SavedLink';
 import Wordmark from '@/components/Wordmark';
 import { DISCLOSURE, OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+import './fonts.css';
 import './globals.css';
-
-const sans = Noto_Sans_KR({ weight: ['400', '500', '700'], subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const logo = Inter({ weight: ['900'], subsets: ['latin'], variable: '--font-logo', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +26,7 @@ export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${sans.variable} ${logo.variable}`}>
+    <html lang="ko">
       <body>
         <a href="#main" className="skip-link">
           본문으로 건너뛰기
