@@ -8,8 +8,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3
  * 카카오톡은 **이미지 주소를 기준으로** 미리보기를 보관하고 메타데이터 캐시를 지워도 그림은 남는다.
  * 그래서 디자인을 바꾸면 파일 이름 뒤 숫자를 올려야 한다 (og-1 → og-2). public/share/읽어주세요.md 참고
  */
-export const OG_IMAGE = '/share/og-2.png';
-export const OG_IMAGE_ALT = 'DEALY. — 뭘 사야 할지 모르겠다면? 질문 5개 답하고 1분';
+export const OG_IMAGE = '/share/og-3.png';
+export const OG_IMAGE_ALT = 'DEALY. — 뭘 담을지 모르겠다면, 질문 5개면 답은 하나';
 /** 한국 시각으로 '오후 2:35' 형태 (서버 언어 설정과 무관하게 같은 결과) */
 /** 한국 시각으로 표시한다. 미리 받아 둔 가격은 오래될 수 있어, 오늘이 아니면 날짜를 붙인다 */
 export function formatKoreanTime(ms: number, now = Date.now()): string {
