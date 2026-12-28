@@ -25,7 +25,15 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "dealy"
     }
-  ]
+  ],
+
+  // 서버가 console.log 로 남기는 기록(상품 링크 클릭, 게임 결과)을 Cloudflare 가 받아 둔다.
+  // 이것을 켜지 않으면 기록이 아무 데도 남지 않는다 — 실제로 첫 배포 뒤 그 상태였다.
+  // 대시보드의 Workers → dealy → Logs 에서 읽는다. 무료 범위 안이고, 며칠 뒤 지워진다.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
 
   // 캐시 저장소(R2)와 큐(Durable Object)는 두지 않는다.
   // ISR 을 쓰지 않기 때문이다 — 화면은 빌드할 때 통째로 구워지고, 값이 바뀌면 커밋이

@@ -42,3 +42,14 @@ export const DISCLOSURE =
  * 상태라는 점을 알고 있어야 한다.
  */
 export const CONTACT_EMAIL = '';
+
+/**
+ * Cloudflare Web Analytics 의 사이트 토큰. 비어 있으면 집계 조각을 아예 붙이지 않는다.
+ *
+ * 받는 곳: Cloudflare 대시보드 → Analytics & Logs → Web Analytics → Add a site 에
+ * dealy.minstargyuu.workers.dev 를 넣으면 나오는 토큰(32자리)을 여기 적는다.
+ *
+ * 비밀이 아니다. 방문자에게 내려가는 화면에 그대로 박히는 값이라 숨길 수가 없다.
+ * 쿠키를 쓰지 않아 동의 창이 필요 없고, 이 사실은 개인정보처리방침에 적어 두었다.
+ */
+export const ANALYTICS_TOKEN = '';

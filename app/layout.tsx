@@ -4,7 +4,15 @@ import Icon from '@/components/Icon';
 import NavTabs from '@/components/NavTabs';
 import SavedLink from '@/components/SavedLink';
 import Wordmark from '@/components/Wordmark';
-import { DISCLOSURE, OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+import {
+  ANALYTICS_TOKEN,
+  DISCLOSURE,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from '@/lib/site';
 import './fonts.css';
 import './globals.css';
 
@@ -68,6 +76,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+        {/* 방문자 수 집계. 토큰이 없으면 아무것도 붙지 않는다 (lib/site.ts 참고) */}
+        {ANALYTICS_TOKEN ? (
+          <script
+            defer
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}
+          />
+        ) : null}
       </body>
     </html>
   );
