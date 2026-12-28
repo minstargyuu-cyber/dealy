@@ -24,3 +24,12 @@ export function formatKoreanTime(ms: number, now = Date.now()): string {
 
 export const DISCLOSURE =
   '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+
+/**
+ * 문의받을 메일 주소. 비어 있으면 소개·개인정보처리방침에서 연락처 칸을 아예 빼고,
+ * "준비 중" 같은 말도 쓰지 않는다. 주소가 정해지면 여기 한 줄만 채우면 된다.
+ *
+ * 개인정보처리방침은 보통 연락받을 곳을 요구하므로, 비워 둔 동안은 형식 요건을 덜 갖춘
+ * 상태라는 점을 알고 있어야 한다.
+ */
+export const CONTACT_EMAIL = '';

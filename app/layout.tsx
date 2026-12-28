@@ -62,6 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="slogan">{SITE_TAGLINE}</p>
             <p className="disclosure">{DISCLOSURE}</p>
             <p className="fineprint">상품 정보와 가격은 바뀔 수 있으니 구매 전에 상품 페이지에서 확인해 주세요.</p>
+            <p className="footer-links">
+              <Link href="/about">소개</Link>
+              <Link href="/privacy">개인정보처리방침</Link>
+            </p>
           </div>
         </footer>
       </body>

@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { BEAUTY_PRODUCTS } from '@/lib/guess/beauty';
 import { BLOG_POSTS } from '@/lib/blog/posts';
 import { ALL_ITEMS, CATEGORIES } from '@/lib/quiz';
 import { SITE_URL } from '@/lib/site';
@@ -12,9 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/grocery',
     '/concern',
     '/deals',
+    '/about',
+    '/privacy',
     ...BLOG_POSTS.map((p) => `/concern/${p.slug}`),
     '/game/beauty',
-    ...BEAUTY_PRODUCTS.map((p) => `/shop/${p.id}`),
+    // /shop/<상품> 91개는 뺐다. 우리가 쓴 글이 없는 상품 목록이라 색인시키면 감점이고,
+    // 페이지 자체에도 noindex 를 걸었다. 놀이에서 눌러 들어가는 화면으로만 남긴다.
     ...ALL_ITEMS.flatMap((i) => [`/quiz/${i.slug}`, `/guide/${i.slug}`]),
   ];
   return paths.map((p) => ({ url: SITE_URL + p, changeFrequency: 'weekly' as const }));

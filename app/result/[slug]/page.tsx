@@ -53,7 +53,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title,
     description: `${data.result.reason} 지금 판매 중인 ${item.name}을(를) 확인해 보세요.`,
-    alternates: { canonical: `/result/${slug}?${answersToQuery(item, data.answers)}` },
+    // 결과 페이지는 검색용이 아니라 전환용이다. 답 조합마다 주소가 생기므로 상품 하나에만
+    // 수십 개씩 쌓이고, 내용은 추천 상품만 다른 쌍둥이가 된다. 색인시키면 껍데기 페이지로
+    // 감점받고, 같은 검색어를 두고 /guide/<상품>과 우리끼리 경쟁한다.
+    // follow 는 남겨 둬서 여기 걸린 안내 페이지 링크는 타고 가게 한다.
+    robots: { index: false, follow: true },
     openGraph: { title, images: first?.image ? [first.image] : undefined },
   };
 }

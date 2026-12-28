@@ -73,6 +73,9 @@ img { display: block; max-width: 100%; }
 .slogan { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 4px; }
 .disclosure { font-size: 12px; color: var(--muted); }
 .fineprint { font-size: 12px; color: var(--faint); }
+.footer-links { margin-top: 14px; display: flex; gap: 16px; font-size: 12px; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 719px) {
   .site-header { flex-wrap: wrap; gap: 12px; padding-top: 14px; }
@@ -180,7 +183,17 @@ a.chip:hover { border-color: var(--ink); }
 .actions { display: flex; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
 .btn { min-height: 46px; padding: 0 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; }
 .btn:hover { border-color: var(--ink); }
+/* 글줄이 길면 눈이 다음 줄을 못 찾는다. 한글은 글자가 넓어서 620px 이면 한 줄에 서른몇 자로,
+   읽기 좋은 길이가 된다. 안내(/guide)·소개·개인정보처리방침이 모두 이 틀을 쓴다. */
+.prose { max-width: 620px; }
 .prose p { margin-top: 16px; color: #3d4148; }
+/* 소개·개인정보처리방침처럼 글이 긴 화면. h2 에 전역 규칙이 없어서 여기서 준다. */
+.prose h2 { margin-top: 34px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.prose h2 + p { margin-top: 10px; }
+.prose strong { font-weight: 700; color: var(--ink); }
+.prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.prose .disclosure, .prose .fineprint { margin-top: 16px; }
+.prose .actions { margin-top: 40px; }
 .loading { text-align: center; padding: 96px 0; }
 .loading .title { margin-top: 0; }
 .guess-name { font-weight: 700; color: var(--brand); }

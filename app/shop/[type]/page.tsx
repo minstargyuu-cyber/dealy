@@ -57,12 +57,14 @@ const load = cache(async (keyword: string, must: string, not: string, custom: bo
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const target = await resolveTarget(props);
   if (!target) return {};
-  const { type } = await props.params;
   return {
     title: `지금 인기 있는 ${target.label}`,
     description: `지금 판매 중인 ${target.label} 인기 상품을 모았습니다.`,
-    robots: target.custom ? { index: false, follow: false } : undefined,
-    alternates: target.custom ? undefined : { canonical: `/shop/${type}` },
+    // 이 페이지에는 우리가 쓴 글이 없다. 제목 한 줄에 쿠팡 상품 목록이 전부라, 쿠팡이
+    // 보여 주는 것을 그대로 옮긴 꼴이다. 이런 페이지 91개를 색인시키면 껍데기 페이지로
+    // 감점받고, 쿠팡을 상대로 이길 수도 없다. 생각 맞히기 놀이를 받쳐 주는 화면이지
+    // 검색으로 들어올 곳이 아니다. follow 는 남겨 안내 페이지 링크는 타고 가게 한다.
+    robots: { index: false, follow: true },
   };
 }
 
