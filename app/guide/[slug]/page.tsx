@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ALL_ITEMS, CATEGORIES, getItem } from '@/lib/quiz';
+import { termsForItem } from '@/lib/terms/list';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,6 +25,7 @@ export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const item = getItem(slug);
   if (!item) notFound();
+  const terms = termsForItem(slug);
 
   return (
     <article>
@@ -37,6 +39,18 @@ export default async function GuidePage({ params }: Props) {
           <p key={p}>{p}</p>
         ))}
       </div>
+      {terms.length > 0 ? (
+        <div className="prose">
+          <h2>설명에 나오는 말이 낯설다면</h2>
+          <ul>
+            {terms.map((t) => (
+              <li key={t.slug}>
+                <Link href={`/term/${t.slug}`}>{t.word}</Link> — {t.summary}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <Link href={`/quiz/${item.slug}`} className="cta" style={{ marginTop: 36 }}>
         나에게 맞는 {item.name} 찾기
       </Link>

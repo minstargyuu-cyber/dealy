@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/lib/blog/posts';
 import { ALL_ITEMS, CATEGORIES } from '@/lib/quiz';
 import { SITE_URL } from '@/lib/site';
+import { TERMS } from '@/lib/terms/list';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/deals',
     '/about',
     '/privacy',
+    '/term',
+    ...TERMS.map((t) => `/term/${t.slug}`),
     ...BLOG_POSTS.map((p) => `/concern/${p.slug}`),
     '/game/beauty',
     // /shop/<상품> 91개는 뺐다. 우리가 쓴 글이 없는 상품 목록이라 색인시키면 감점이고,

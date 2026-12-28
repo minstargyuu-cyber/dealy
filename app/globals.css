@@ -194,6 +194,12 @@ a.chip:hover { border-color: var(--ink); }
 .prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .prose .disclosure, .prose .fineprint { margin-top: 16px; }
 .prose .actions { margin-top: 40px; }
+/* 용어 사전: 맨 앞 한 줄 정의는 본문보다 또렷하게 */
+.prose > .lead { margin-top: 20px; font-size: 17px; color: var(--ink); font-weight: 500; }
+.prose ul { margin-top: 14px; padding-left: 20px; }
+.prose li { margin-top: 8px; color: #3d4148; }
+.prose li::marker { color: var(--faint); }
+.prose ul.fineprint li { color: var(--muted); }
 .loading { text-align: center; padding: 96px 0; }
 .loading .title { margin-top: 0; }
 .guess-name { font-weight: 700; color: var(--brand); }
