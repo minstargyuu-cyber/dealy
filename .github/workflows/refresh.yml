@@ -1,0 +1,54 @@
+name: 쿠팡 저장본 갱신
+
+# 한 시간마다 쿠팡에서 조금씩 받아 data/ 에 쓰고, 바뀐 것이 있으면 커밋한다.
+# 그 커밋이 사이트를 다시 짓는다.
+#
+# 한 번에 다 받지 않는 까닭: 쿠팡은 한 시간에 열일곱 번까지만 부를 수 있다.
+# 검색어가 그보다 많아서, 가장 오래된 것부터 조금씩 돌려 가며 채운다.
+on:
+  schedule:
+    # 매시 20분 (정각은 전 세계가 몰려 Actions 가 밀린다)
+    - cron: '20 * * * *'
+  workflow_dispatch: # 손으로 돌리고 싶을 때
+
+# 동시에 두 번 돌면 쿠팡을 두 배로 부르고 커밋도 부딪힌다. 한 번에 하나만 돈다.
+concurrency:
+  group: coupang-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: 쿠팡에서 받아 저장본에 넣기
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: npm run refresh
+
+      - name: 바뀐 것이 있으면 커밋
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "바뀐 것이 없어 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "dealy-refresh"
+          git config user.email "dealy-refresh@users.noreply.github.com"
+          git add data/
+          git commit -m "저장본 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          # 그동안 다른 커밋이 올라왔을 수 있다. 받아서 위에 얹고 올린다.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

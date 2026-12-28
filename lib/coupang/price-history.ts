@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+// 저장본과 같은 까닭으로 빌드할 때 묶는다 (lib/coupang/snapshot.ts 의 설명을 보라).
+// 아래 fs 는 갱신 작업과 시험에서만 쓴다 — 그쪽은 파일 경로를 직접 넘긴다.
+import bundledHistory from '../../data/price-history.json';
 
 /**
  * 상품 가격 기록. 쿠팡 API는 지난 가격을 주지 않으므로, 저장본을 새로 받을 때마다 그날 가격을 직접 쌓는다.
@@ -23,8 +26,13 @@ const kstDay = (t: number) => new Date(t + KST).toISOString().slice(0, 10);
 
 const memo = new Map<string, { mtime: number; data: HistoryFile }>();
 
-/** 파일이 바뀌지 않았으면 읽어 둔 것을 쓴다 (카드마다 그래프를 그려서 자주 읽는다) */
-function read(file: string): HistoryFile {
+/**
+ * 경로를 안 넘기면 빌드할 때 묶어 둔 것을 준다 (사이트가 도는 곳에는 파일이 없다).
+ * 경로를 넘기면 그 파일을 읽는다 — 파일이 바뀌지 않았으면 읽어 둔 것을 쓴다
+ * (카드마다 그래프를 그려서 자주 읽는다).
+ */
+function read(file?: string): HistoryFile {
+  if (!file) return (bundledHistory as unknown as HistoryFile) ?? {};
   try {
     const mtime = fs.statSync(file).mtimeMs;
     const hit = memo.get(file);
@@ -65,7 +73,7 @@ export function recordPrices(products: { id: string; name: string; price: number
 }
 
 /** 한 상품의 가격 기록 (없으면 undefined) */
-export function priceHistory(id: string, file = HISTORY_PATH): PriceTrack | undefined {
+export function priceHistory(id: string, file?: string): PriceTrack | undefined {
   return read(file)[id];
 }
 

@@ -35,8 +35,19 @@ export const SAVED_LOOKUP_MAX = 100;
  */
 const memo = new Map<string, { mtime: number; index: Map<string, Product> }>();
 
-function index(file: string): Map<string, Product> {
+function index(file?: string): Map<string, Product> {
   let mtime = 0;
+  if (!file) {
+    // 빌드할 때 묶어 둔 저장본. 도는 동안에는 바뀌지 않으므로 한 번 만들어 계속 쓴다.
+    const hit = memo.get('');
+    if (hit) return hit.index;
+    const out = new Map<string, Product>();
+    for (const entry of Object.values(readSnapshot().entries)) {
+      for (const p of entry.products) if (!out.has(p.id)) out.set(p.id, p);
+    }
+    memo.set('', { mtime: 0, index: out });
+    return out;
+  }
   try {
     mtime = fs.statSync(file).mtimeMs;
   } catch {
@@ -53,7 +64,7 @@ function index(file: string): Map<string, Product> {
   return out;
 }
 
-export function lookupSaved(ids: string[], file = SNAPSHOT_PATH, historyFile = HISTORY_PATH): SavedNow[] {
+export function lookupSaved(ids: string[], file?: string, historyFile?: string): SavedNow[] {
   const byId = index(file);
   const seen = new Set<string>();
   const out: SavedNow[] = [];

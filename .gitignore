@@ -9,12 +9,21 @@ next-env.d.ts
 .env
 .env.local
 
-# 쿠팡에서 받아 쌓는 자료. 서버의 디스크에 두고, 첫 배포 때 한 번 올린다
-# (매 10분 바뀌므로 git에 두면 커밋마다 3.5MB 변경으로 잡힌다)
-data/
+# 쿠팡에서 받아 쌓는 자료는 이제 git 에 둔다.
+# 사이트가 도는 곳(Cloudflare Workers)에는 파일 시스템이 없어, 저장본을 빌드할 때
+# 끌어와 묶어야 한다. GitHub Actions 가 한 시간마다 갱신해 커밋하고, 그 커밋이 사이트를
+# 다시 짓는다. 한 번에 몇 개씩만 바뀌므로 변경분은 작다.
+#
+# 담아두기 집계는 더 쓰지 않는다 (app/api/saved/route.ts 의 설명을 보라).
+data/stats.json
 
 # 작업 전 원본 이미지 (배포에 쓰이지 않는다)
 public/images/*/_before/
 
 # 로컬 도구
 sec-edgar-설정.ps1
+
+# Cloudflare 어댑터가 지은 결과와 로컬 변수
+.open-next/
+.dev.vars
+.wrangler/

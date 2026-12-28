@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { CATEGORY_IMAGES } from '@/lib/home/data';
 import { CATEGORIES, getItemsByCategory, type Category } from '@/lib/quiz';
 
-export const revalidate = 600;
+// 저장본이 빌드에 묶이므로 다시 구울 일이 없다. 값이 바뀌면 GitHub Actions 가 커밋하고
+// 그 커밋이 사이트를 다시 짓는다. 그래서 ISR(revalidate) 대신 통째로 정적이다.
 
 export const metadata: Metadata = {
   title: 'AI 맞춤 추천 — 카테고리 고르기',

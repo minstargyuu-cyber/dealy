@@ -1,5 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+// 빌드할 때 저장본을 통째로 끌어와 묶는다. 사이트가 도는 곳(Cloudflare Workers)에는
+// 파일 시스템이 없어서, 돌면서 파일을 읽을 수 없기 때문이다. 저장본은 git 에 들어 있고
+// GitHub Actions 가 한 시간마다 새 값을 커밋하면 그때마다 사이트가 다시 지어진다.
+// 아래 fs 는 갱신 작업(Node)과 시험에서만 쓴다 — 그쪽은 파일 경로를 직접 넘긴다.
+import bundledSnapshot from '../../data/coupang-snapshot.json';
 import type { Product } from '@/lib/recommend/filter';
 import { mockSearch } from './mock';
 import { bestKey, GOLDBOX_KEY } from './keys';
@@ -37,7 +42,17 @@ export const normKeyword = (k: string) => k.trim().replace(/\s+/g, ' ');
 type Memo = { mtime: number; data: SnapFile };
 const g = globalThis as Record<string, unknown>;
 
-export function readSnapshot(file = SNAPSHOT_PATH): SnapFile {
+/**
+ * 저장본을 읽는다.
+ *
+ * 경로를 안 넘기면 빌드할 때 묶어 둔 것을 준다 — 사이트가 도는 곳에는 파일이 없다.
+ * 경로를 넘기면 그 파일을 읽는다. 갱신 작업과 시험에서만 그렇게 쓴다.
+ */
+export function readSnapshot(file?: string): SnapFile {
+  if (!file) {
+    const data = bundledSnapshot as unknown as SnapFile;
+    return data?.entries ? data : empty();
+  }
   try {
     const mtime = fs.statSync(file).mtimeMs;
     const memo = g.__snapMemo as Memo | undefined;
@@ -70,9 +85,9 @@ function toList(entry: SnapEntry | undefined): SnapList {
 }
 
 /** 저장해 둔 검색 결과. 아직 받지 않은 검색어면 빈 목록 (오류 아님) */
-export async function snapshotSearch(keyword: string, file = SNAPSHOT_PATH): Promise<SnapList> {
+export async function snapshotSearch(keyword: string, file?: string): Promise<SnapList> {
   // 쿠팡 키가 없으면 화면 확인용 예시 상품
-  if (file === SNAPSHOT_PATH && !(process.env.COUPANG_ACCESS_KEY && process.env.COUPANG_SECRET_KEY)) {
+  if (!file && !(process.env.COUPANG_ACCESS_KEY && process.env.COUPANG_SECRET_KEY)) {
     const list: SnapList = await mockSearch(keyword);
     list.checkedAt = Date.now();
     return list;
@@ -85,7 +100,7 @@ export async function snapshotSearch(keyword: string, file = SNAPSHOT_PATH): Pro
 }
 
 /** 저장해 둔 결과 전체에서 이름에 모든 단어가 들어간 상품을 찾는다 (직접 검색용) */
-export async function searchStored(query: string, file = SNAPSHOT_PATH): Promise<SnapList> {
+export async function searchStored(query: string, file?: string): Promise<SnapList> {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => w.replace(/\s+/g, ''));
   const seen = new Set<string>();
   const out: SnapList = [];
@@ -105,7 +120,7 @@ export async function searchStored(query: string, file = SNAPSHOT_PATH): Promise
 }
 
 /** 여러 카테고리 베스트 목록을 합친 후보. 아직 받지 않았으면 빈 목록 */
-export function bestPool(categoryIds: number[], file = SNAPSHOT_PATH): SnapList {
+export function bestPool(categoryIds: number[], file?: string): SnapList {
   const entries = readSnapshot(file).entries;
   const out: SnapList = [];
   const times: number[] = [];
@@ -120,7 +135,7 @@ export function bestPool(categoryIds: number[], file = SNAPSHOT_PATH): SnapList 
 }
 
 /** 오늘의 초특가 (골드박스). 아직 받지 않았으면 빈 목록 */
-export function goldboxList(file = SNAPSHOT_PATH): SnapList {
+export function goldboxList(file?: string): SnapList {
   return toList(readSnapshot(file).entries[GOLDBOX_KEY]);
 }
 
@@ -145,7 +160,7 @@ export function isLaunchPreorder(p: Pick<Product, 'name' | 'price'>): boolean {
  * 신제품 사전 예약 상품. 쿠팡 API에는 사전 예약만 받는 기능이 없어,
  * 이미 받아 둔 목록(특가, 베스트, 검색) 전체에서 찾는다. 출시 기간이 아니면 빈 목록이다.
  */
-export function preorderList(file = SNAPSHOT_PATH): SnapList {
+export function preorderList(file?: string): SnapList {
   const seen = new Set<string>();
   const out: SnapList = [];
   let newest: number | undefined;
@@ -163,7 +178,7 @@ export function preorderList(file = SNAPSHOT_PATH): SnapList {
 }
 
 /** 지금 많이 찾는 상품: 여러 카테고리 베스트의 순위를 번갈아 섞는다 */
-export function trendingList(categoryIds: number[], limit = 8, file = SNAPSHOT_PATH): SnapList {
+export function trendingList(categoryIds: number[], limit = 8, file?: string): SnapList {
   const entries = readSnapshot(file).entries;
   const lists = categoryIds.map((id) => entries[bestKey(id)]).filter((e): e is SnapEntry => Boolean(e));
   const out: SnapList = [];

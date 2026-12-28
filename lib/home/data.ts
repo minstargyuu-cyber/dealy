@@ -1,4 +1,4 @@
-import { readSnapshot, SNAPSHOT_PATH } from '@/lib/coupang/snapshot';
+import { readSnapshot } from '@/lib/coupang/snapshot';
 import type { Product } from '@/lib/recommend/filter';
 
 export { isGoldboxFresh, nextGoldboxChange } from './time';
@@ -7,7 +7,7 @@ export { isGoldboxFresh, nextGoldboxChange } from './time';
 export const GROCERY_KEY = 'best:1012';
 
 /** 저장본에서 keys 순서대로 찾아, 사진과 링크가 있는 첫 상품. match를 주면 이름에 그중 하나가 든 상품만 */
-export function pickPhoto(keys: string[], file = SNAPSHOT_PATH, match?: string[]): Product | null {
+export function pickPhoto(keys: string[], file?: string, match?: string[]): Product | null {
   const entries = readSnapshot(file).entries;
   const ok = (name: string) => !match || match.some((w) => name.includes(w));
   for (const k of keys) {
