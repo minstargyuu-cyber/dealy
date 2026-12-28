@@ -63,8 +63,8 @@ export default async function TermPage({ params }: Props) {
         <>
           <h2>고르실 때는</h2>
           <p>
-            {term.word}를 어떻게 보는지 아셨다면, 실제로 고르는 일이 남았어요. 질문 몇 가지에
-            답하시면 조건에 맞는 것을 추려 드립니다.
+            이 말을 어떻게 보는지 아셨다면, 실제로 고르는 일이 남았어요. 질문 몇 가지에 답하시면
+            조건에 맞는 것을 추려 드립니다.
           </p>
           <div className="actions">
             {items.map((item) => (
