@@ -86,13 +86,22 @@ function toList(entry: SnapEntry | undefined): SnapList {
 
 /** 저장해 둔 검색 결과. 아직 받지 않은 검색어면 빈 목록 (오류 아님) */
 export async function snapshotSearch(keyword: string, file?: string): Promise<SnapList> {
-  // 쿠팡 키가 없으면 화면 확인용 예시 상품
-  if (!file && !(process.env.COUPANG_ACCESS_KEY && process.env.COUPANG_SECRET_KEY)) {
+  const entries = readSnapshot(file).entries;
+  // 보여 줄 것이 아무것도 없을 때만 화면 확인용 예시 상품을 쓴다.
+  //
+  // 예전에는 "쿠팡 열쇠가 없으면" 이었는데, 그 조건은 배포한 사이트에서 터졌다.
+  // Cloudflare 에는 열쇠를 넣지 않는다 — 넣을 이유가 없다. 저장본이 빌드에 묶여 있고
+  // 받아 오는 일은 GitHub Actions 가 하기 때문이다. 그래서 열쇠가 없다는 이유로
+  // 진짜 저장본을 두고 가짜 상품을 내놓았고, 그 가짜는 사진도 링크도 없어 전부 걸러져
+  // 추천 결과가 빈 화면이 됐다. 2026-12-28 첫 배포에서 발견했다.
+  //
+  // 지금 조건은 "저장본이 통째로 비었는가" 다. 열쇠를 넣지 않은 내 컴퓨터에서 화면을
+  // 보려는 경우만 걸리고, 자료가 있는 곳에서는 절대 걸리지 않는다.
+  if (Object.keys(entries).length === 0 && !(process.env.COUPANG_ACCESS_KEY && process.env.COUPANG_SECRET_KEY)) {
     const list: SnapList = await mockSearch(keyword);
     list.checkedAt = Date.now();
     return list;
   }
-  const entries = readSnapshot(file).entries;
   const k = normKeyword(keyword);
   // 띄어쓰기만 다른 검색어도 같은 것으로 본다 (갤럭시워치 ↔ 갤럭시 워치)
   const hit = entries[k] ?? entries[Object.keys(entries).find((e) => e.replace(/\s+/g, '') === k.replace(/\s+/g, '')) ?? ''];

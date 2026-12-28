@@ -42,6 +42,26 @@ describe('저장본 읽기', () => {
     expect(miss.checkedAt).toBeUndefined();
   });
 
+  it('저장본이 있으면 쿠팡 열쇠가 없어도 예시 상품으로 바꿔치지 않는다', async () => {
+    // 2026-12-28 배포에서 터진 것. 예전 조건은 "열쇠가 없으면 예시 상품"이었는데,
+    // 배포한 사이트에는 열쇠를 넣지 않는다 (저장본이 빌드에 묶여 있고 받아 오는 일은
+    // GitHub Actions 가 한다). 그래서 진짜 저장본을 두고 가짜를 내놓아 추천 결과가
+    // 빈 화면이 됐다. 예시 상품은 보여 줄 것이 아무것도 없을 때만 쓴다.
+    const access = process.env.COUPANG_ACCESS_KEY;
+    const secret = process.env.COUPANG_SECRET_KEY;
+    delete process.env.COUPANG_ACCESS_KEY;
+    delete process.env.COUPANG_SECRET_KEY;
+    try {
+      writeSnapshot({ version: 1, calls: [], entries: { 선크림: { at: 1, products: [prod('real', '진짜 선크림')] } } }, file);
+      const hit = await snapshotSearch('선크림', file);
+      expect(hit.map((p) => p.id)).toEqual(['real']);
+      expect(hit.some((p) => p.name.includes('예시'))).toBe(false);
+    } finally {
+      if (access !== undefined) process.env.COUPANG_ACCESS_KEY = access;
+      if (secret !== undefined) process.env.COUPANG_SECRET_KEY = secret;
+    }
+  });
+
   it('직접 검색은 저장된 상품 전체에서 이름으로 찾는다', async () => {
     writeSnapshot(
       {
