@@ -8,7 +8,7 @@ import ProductLink from '@/components/ProductLink';
 import { priceHistory } from '@/lib/coupang/price-history';
 import ProductList, { Meta, Photo } from '@/components/ProductList';
 import ShareButtons from '@/components/ShareButtons';
-import { hasCoupangKeys } from '@/lib/coupang/client';
+import { isMockProduct } from '@/lib/coupang/mock';
 import { answersToQuery, getItem, getItemsByCategory, parseAnswers, visibleOptions } from '@/lib/quiz';
 import { findVerified } from '@/lib/picks/find';
 import { tipFor } from '@/lib/quiz/tips';
@@ -115,7 +115,10 @@ export default async function ResultPage(props: Props) {
           {result.widened && (
             <p className="notice">예산 안에서는 조건에 꼭 맞는 상품이 적어, 예산을 조금 넓혀 찾았어요.</p>
           )}
-          {!hasCoupangKeys() && (
+          {/* 열쇠가 있느냐가 아니라, 지금 내놓은 것이 정말 예시인가로 판단한다.
+              배포한 사이트에는 열쇠가 없지만 저장본이 있어 진짜 상품을 보여 준다.
+              예전 조건으로는 진짜 상품을 띄워 놓고 "예시입니다"라고 거짓말을 했다. */}
+          {isMockProduct(best) && (
             <p className="notice">
               지금은 화면 확인용 예시 상품입니다. 쿠팡 키를 연결하면 실제 상품이 표시됩니다.
             </p>
