@@ -1,7 +1,16 @@
 /** 브랜드 이름. 여기 한 곳만 바꾸면 전체에 반영됩니다. */
 export const SITE_NAME = 'DEALY.';
 export const SITE_TAGLINE = '좋은 가격에는 이유가 있다';
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+/**
+ * 사이트 주소. 사이트맵, robots.txt, 공유 이미지(metadataBase)가 이 값을 쓴다.
+ *
+ * 기본값이 진짜 주소다. Cloudflare 에 변수를 따로 넣지 않아도 되고, 넣는 것을 잊어서
+ * 사이트맵이 localhost 를 가리키는 일도 없다 (첫 배포 때 실제로 그랬다).
+ * 내 컴퓨터에서는 .env.local 의 NEXT_PUBLIC_SITE_URL 이 이 값을 덮는다.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dealy.minstargyuu.workers.dev'
+).replace(/\/$/, '');
 
 /**
  * 링크를 공유할 때 뜨는 그림.
