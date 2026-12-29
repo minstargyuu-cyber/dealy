@@ -53,3 +53,15 @@ export const CONTACT_EMAIL = '';
  * 쿠키를 쓰지 않아 동의 창이 필요 없고, 이 사실은 개인정보처리방침에 적어 두었다.
  */
 export const ANALYTICS_TOKEN = '';
+
+/**
+ * 구글 서치콘솔 소유권 확인 표식. 이 사이트가 우리 것임을 구글에 증명하는 값이다.
+ *
+ * 비밀이 아니다. 방문자에게 내려가는 화면의 <head> 에 그대로 박히는 값이고,
+ * 애초에 그러라고 받은 값이다.
+ *
+ * **지우면 안 된다.** 구글은 확인 뒤에도 이 표식이 그대로 있는지 가끔 다시 본다.
+ * 사라져 있으면 소유권이 풀리고, 색인 자료도 같이 끊긴다.
+ * 받은 곳: 서치콘솔 → 속성 추가 → URL 접두어 → 소유권 확인 → HTML 태그 (2026-12-29)
+ */
+export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dwuCqE';

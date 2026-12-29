@@ -7,6 +7,7 @@ import Wordmark from '@/components/Wordmark';
 import {
   ANALYTICS_TOKEN,
   DISCLOSURE,
+  GOOGLE_SITE_VERIFICATION,
   OG_IMAGE,
   OG_IMAGE_ALT,
   SITE_NAME,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
   },
   twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
+  verification: { google: GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };

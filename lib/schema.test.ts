@@ -52,7 +52,7 @@ describe('사이트 신원(Organization · WebSite)', () => {
 
 describe('고민 해결 글(BlogPosting)', () => {
   it.each(BLOG_POSTS.map((p) => [p.slug, p] as const))('%s — 필요한 칸이 다 있다', (slug, post) => {
-    const node = blogPostingLd(post)['@graph'][0] as Record<string, string>;
+    const node = blogPostingLd(post)['@graph'][0] as unknown as Record<string, string>;
     expect(node.headline).toBe(post.title);
     expect(node.description.length).toBeGreaterThan(5);
     expect(node.image).toBe(`${SITE_URL}${post.cover.image}`);
@@ -62,7 +62,7 @@ describe('고민 해결 글(BlogPosting)', () => {
 
   it('자주 묻는 질문을 화면에 있는 것과 같은 수만큼 적는다', () => {
     for (const post of BLOG_POSTS) {
-      const faq = blogPostingLd(post)['@graph'][1] as { mainEntity: unknown[] };
+      const faq = blogPostingLd(post)['@graph'][1] as unknown as { mainEntity: unknown[] };
       expect(faq.mainEntity).toHaveLength(post.faq.length);
     }
   });
