@@ -64,7 +64,8 @@ export const ANALYTICS_TOKEN = '';
  * 사라져 있으면 소유권이 풀리고, 색인 자료도 같이 끊긴다.
  * 받은 곳: 서치콘솔 → 속성 추가 → URL 접두어 → 소유권 확인 → HTML 태그 (2026-12-29)
  *
- * 예비책이 하나 더 있다. public/googledb4024c2e0a0c666.html 이 같은 일을 하는 파일이다.
- * 둘 중 하나만 남아도 소유권은 유지된다. 누가 이 줄을 지워도 파일이 받쳐 준다.
+ * public/googledb4024c2e0a0c666.html 은 같은 일을 하는 파일 방식이다. 받아 둔 김에 넣었지만
+ * **이쪽에 기대면 안 된다.** Cloudflare 가 .html 을 떼고 /googledb4024c2e0a0c666 로 307
+ * 전달해 버려서, 구글이 요구하는 주소 그대로 열리지는 않는다. 확인된 방법은 위 메타태그뿐이다.
  */
 export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dwuCqE';
