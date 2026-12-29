@@ -200,6 +200,25 @@ a.chip:hover { border-color: var(--ink); }
 .prose li { margin-top: 8px; color: #3d4148; }
 .prose li::marker { color: var(--faint); }
 .prose ul.fineprint li { color: var(--muted); }
+
+/* 비교 페이지(/vs): 견주는 표와 양쪽 카드 */
+.vs-table-wrap { margin-top: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.vs-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 14px; }
+.vs-table th, .vs-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.vs-table thead th { font-size: 13px; font-weight: 700; color: var(--brand); border-bottom-color: #d8dce2; }
+.vs-table tbody th { font-weight: 500; color: var(--muted); white-space: nowrap; }
+.vs-table td { color: #3d4148; }
+.vs-table tbody tr:last-child th, .vs-table tbody tr:last-child td { border-bottom: 0; }
+
+.vs-sides { max-width: 620px; margin-top: 18px; display: grid; gap: 14px; }
+.vs-side { border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.vs-side h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.vs-who { margin-top: 6px; font-size: 14px; color: var(--brand); font-weight: 500; }
+.vs-label { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.vs-side ul { margin: 6px 0 0; padding-left: 18px; }
+.vs-side li { margin-top: 6px; font-size: 14px; color: #3d4148; }
+.vs-side li::marker { color: var(--faint); }
+@media (min-width: 680px) { .vs-sides { grid-template-columns: 1fr 1fr; } .vs-sides:has(> :nth-child(3)) { grid-template-columns: 1fr; } }
 .loading { text-align: center; padding: 96px 0; }
 .loading .title { margin-top: 0; }
 .guess-name { font-weight: 700; color: var(--brand); }

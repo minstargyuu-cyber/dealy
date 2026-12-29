@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ALL_ITEMS, CATEGORIES, getItem } from '@/lib/quiz';
 import { termsForItem } from '@/lib/terms/list';
+import { versusForItem } from '@/lib/versus/list';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,6 +27,7 @@ export default async function GuidePage({ params }: Props) {
   const item = getItem(slug);
   if (!item) notFound();
   const terms = termsForItem(slug);
+  const comparisons = versusForItem(slug);
 
   return (
     <article>
@@ -46,6 +48,18 @@ export default async function GuidePage({ params }: Props) {
             {terms.map((t) => (
               <li key={t.slug}>
                 <Link href={`/term/${t.slug}`}>{t.word}</Link> — {t.summary}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {comparisons.length > 0 ? (
+        <div className="prose">
+          <h2>비슷한 것과 견주어 보셨다면</h2>
+          <ul>
+            {comparisons.map((v) => (
+              <li key={v.slug}>
+                <Link href={`/vs/${v.slug}`}>{v.pair}</Link> — {v.summary}
               </li>
             ))}
           </ul>
