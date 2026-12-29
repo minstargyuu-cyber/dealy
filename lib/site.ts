@@ -69,3 +69,20 @@ export const ANALYTICS_TOKEN = '';
  * 전달해 버려서, 구글이 요구하는 주소 그대로 열리지는 않는다. 확인된 방법은 위 메타태그뿐이다.
  */
 export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dwuCqE';
+
+/**
+ * 네이버 서치어드바이저 소유권 확인 표식. 구글과 똑같은 일을 네이버 쪽에서 한다.
+ *
+ * 비어 있으면 표식을 아예 붙이지 않는다. 그래야 네이버에 등록하지 않은 동안
+ * 빈 메타태그가 화면에 남지 않는다.
+ *
+ * 받는 곳: searchadvisor.naver.com → 웹마스터도구 → 사이트 등록에
+ * https://dealy.minstargyuu.workers.dev/ 를 넣고, 사이트 소유확인 → **HTML 태그** 를 고르면
+ * 나오는 content 값(따옴표 안쪽만)을 여기 적는다. 그다음 배포하고 나서 확인 버튼을 누른다.
+ *
+ * **HTML 파일 업로드 방식은 고르지 말 것.** Cloudflare 가 .html 을 떼고 307 로 전달해서
+ * 네이버가 요구하는 주소 그대로 열리지 않는다. 구글에서 같은 문제를 이미 확인했다.
+ *
+ * 비밀이 아니고, 확인된 뒤에도 **지우면 안 된다.** [[GOOGLE_SITE_VERIFICATION]] 과 같다.
+ */
+export const NAVER_SITE_VERIFICATION = '';

@@ -8,6 +8,7 @@ import {
   ANALYTICS_TOKEN,
   DISCLOSURE,
   GOOGLE_SITE_VERIFICATION,
+  NAVER_SITE_VERIFICATION,
   OG_IMAGE,
   OG_IMAGE_ALT,
   SITE_NAME,
@@ -29,7 +30,13 @@ export const metadata: Metadata = {
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
   },
   twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
-  verification: { google: GOOGLE_SITE_VERIFICATION },
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
+    // 네이버 표식은 받아서 적어 넣기 전까지는 붙이지 않는다
+    ...(NAVER_SITE_VERIFICATION
+      ? { other: { 'naver-site-verification': NAVER_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
