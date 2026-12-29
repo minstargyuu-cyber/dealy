@@ -63,5 +63,8 @@ export const ANALYTICS_TOKEN = '';
  * **지우면 안 된다.** 구글은 확인 뒤에도 이 표식이 그대로 있는지 가끔 다시 본다.
  * 사라져 있으면 소유권이 풀리고, 색인 자료도 같이 끊긴다.
  * 받은 곳: 서치콘솔 → 속성 추가 → URL 접두어 → 소유권 확인 → HTML 태그 (2026-12-29)
+ *
+ * 예비책이 하나 더 있다. public/googledb4024c2e0a0c666.html 이 같은 일을 하는 파일이다.
+ * 둘 중 하나만 남아도 소유권은 유지된다. 누가 이 줄을 지워도 파일이 받쳐 준다.
  */
 export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dwuCqE';
