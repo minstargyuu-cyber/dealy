@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { TERMS } from '@/lib/terms/list';
 
 export const metadata: Metadata = {
@@ -12,9 +13,7 @@ export const metadata: Metadata = {
 export default function TermIndexPage() {
   return (
     <>
-      <Link href="/" className="back">
-        ← 처음으로
-      </Link>
+      <Breadcrumb items={[{ name: '홈', href: '/' }, { name: '용어 사전', href: '/term' }]} />
       <p className="eyebrow">용어 사전</p>
       <h1 className="title">살 때 마주치는 말들</h1>
       <div className="prose">

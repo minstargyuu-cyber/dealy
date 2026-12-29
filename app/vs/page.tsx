@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { VERSUS } from '@/lib/versus/list';
 
 export const metadata: Metadata = {
@@ -12,9 +13,7 @@ export const metadata: Metadata = {
 export default function VersusIndexPage() {
   return (
     <>
-      <Link href="/" className="back">
-        ← 처음으로
-      </Link>
+      <Breadcrumb items={[{ name: '홈', href: '/' }, { name: '뭐가 다른가요', href: '/vs' }]} />
       <p className="eyebrow">비교</p>
       <h1 className="title">둘 중 뭘 사야 할까</h1>
       <div className="prose">

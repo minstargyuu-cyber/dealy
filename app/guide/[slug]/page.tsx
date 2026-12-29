@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { notFound } from 'next/navigation';
 import { ALL_ITEMS, CATEGORIES, getItem } from '@/lib/quiz';
 import { termsForItem } from '@/lib/terms/list';
@@ -31,9 +32,13 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <article>
-      <Link href={`/${item.category}`} className="back">
-        ← {CATEGORIES[item.category].name}
-      </Link>
+      <Breadcrumb
+        items={[
+          { name: '홈', href: '/' },
+          { name: CATEGORIES[item.category].name, href: `/${item.category}` },
+          { name: `${item.name} 고르는 법`, href: `/guide/${slug}` },
+        ]}
+      />
       <p className="eyebrow">{item.name} 고르는 법</p>
       <h1 className="title">{item.guide.title}</h1>
       <div className="prose">

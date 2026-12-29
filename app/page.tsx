@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import ProductLink from '@/components/ProductLink';
+import SiteSchema from '@/components/SiteSchema';
 import Countdown from '@/components/home/Countdown';
 import HeroSlider, { type SlideView } from '@/components/home/HeroSlider';
 import ProductCard from '@/components/home/ProductCard';
@@ -47,6 +48,7 @@ export default function HomePage() {
 
   return (
     <div className="home">
+      <SiteSchema />
       {/* 배너 + 특가(또는 사전 예약) */}
       <section className={`wide hero-row${side ? '' : ' solo'}`} aria-label="추천">
         <HeroSlider slides={slides} />

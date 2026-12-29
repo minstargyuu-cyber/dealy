@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { notFound } from 'next/navigation';
 import { getItem } from '@/lib/quiz';
 import { getTerm } from '@/lib/terms/list';
@@ -41,9 +42,13 @@ export default async function VersusPage({ params }: Props) {
 
   return (
     <article>
-      <Link href="/vs" className="back">
-        ← 뭐가 다른가요
-      </Link>
+      <Breadcrumb
+        items={[
+          { name: '홈', href: '/' },
+          { name: '뭐가 다른가요', href: '/vs' },
+          { name: vs.pair, href: `/vs/${slug}` },
+        ]}
+      />
       <p className="eyebrow">비교</p>
       <h1 className="title">{vs.title}</h1>
 

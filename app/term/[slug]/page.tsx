@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { notFound } from 'next/navigation';
 import { getItem } from '@/lib/quiz';
 import { getTerm, TERMS } from '@/lib/terms/list';
@@ -38,9 +39,13 @@ export default async function TermPage({ params }: Props) {
 
   return (
     <article className="prose">
-      <Link href="/term" className="back">
-        ← 용어 사전
-      </Link>
+      <Breadcrumb
+        items={[
+          { name: '홈', href: '/' },
+          { name: '용어 사전', href: '/term' },
+          { name: term.word, href: `/term/${slug}` },
+        ]}
+      />
       <p className="eyebrow">용어 사전</p>
       <h1 className="title">{term.title}</h1>
 

@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import PriceSpark from '@/components/PriceSpark';
 import ProductLink from '@/components/ProductLink';
 import type { BlogPost, CompareTable } from '@/lib/blog/posts';
 import type { ResolvedPick, ResolvedPost } from '@/lib/blog/resolve';
+import { blogPostingLd } from '@/lib/schema';
 import { DISCLOSURE } from '@/lib/site';
 
 const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
@@ -95,19 +97,18 @@ function Table({ t, cols, slug }: { t: CompareTable; cols: ResolvedPick[]; slug:
 export default function BlogArticle({ post, resolved, related }: { post: BlogPost; resolved: ResolvedPost; related: BlogPost[] }) {
   const slug = `blog-${post.slug}`;
   const firstQuiz = post.sections.flatMap((s) => s.picks ?? []).find((p) => p.item)?.item;
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: post.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
   let rank = 1;
 
   return (
     <article className="post">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <Link href="/concern" className="back">
-        ← 고민 해결 글 모두 보기
-      </Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingLd(post)) }} />
+      <Breadcrumb
+        items={[
+          { name: '홈', href: '/' },
+          { name: '고민 해결', href: '/concern' },
+          { name: post.title, href: `/concern/${post.slug}` },
+        ]}
+      />
       <header className="post-head">
         <span className="tag">{post.tag}</span>
         <h1 className="post-title">{post.title}</h1>

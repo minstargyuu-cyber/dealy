@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { BLOG_POSTS, BLOG_TAGS, feedPosts, pinnedPosts, type BlogPost, type BlogTag } from '@/lib/blog/posts';
 import { leadProducts, resolvePost } from '@/lib/blog/resolve';
 import type { Product } from '@/lib/recommend/filter';
@@ -51,6 +52,7 @@ export default async function ConcernLandingPage({ searchParams }: Props) {
 
   return (
     <div className="blog-home">
+      <Breadcrumb items={[{ name: '홈', href: '/' }, { name: '고민 해결', href: '/concern' }]} />
       <header className="blog-head">
         <h1 className="title">고민 해결</h1>
         <p className="lead">고민을 고르면 DEALY. 에디터가 필요한 제품을 이유와 함께 골라 드려요.</p>

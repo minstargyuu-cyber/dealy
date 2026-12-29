@@ -674,3 +674,10 @@ body:has(.sticky-cta) .site-footer { padding-bottom: 76px; }
   .sns-feed { height: calc(100svh - 150px); border-radius: 14px; }
   .sns-frame { width: 100%; aspect-ratio: auto; }
 }
+
+/* 길 안내(빵부스러기). 한 단계 위로 가던 .back 자리를 대신한다 */
+.crumbs { display: block; font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs-sep { margin: 0 6px; color: var(--faint); }
+.crumbs-here { color: var(--ink); }

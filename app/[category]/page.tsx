@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, getItemsByCategory, isCategory } from '@/lib/quiz';
 
@@ -26,9 +27,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <Link href="/" className="back">
-        ← 처음으로
-      </Link>
+      <Breadcrumb items={[{ name: '홈', href: '/' }, { name: CATEGORIES[category].name, href: `/${category}` }]} />
       <p className="eyebrow">{CATEGORIES[category].name}</p>
       <h1 className="title">어떤 제품을 찾고 계세요?</h1>
       <p className="lead">{CATEGORIES[category].description}</p>
