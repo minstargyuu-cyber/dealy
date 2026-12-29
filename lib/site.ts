@@ -76,7 +76,8 @@ export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dw
  * 비어 있으면 표식을 아예 붙이지 않는다. 그래야 네이버에 등록하지 않은 동안
  * 빈 메타태그가 화면에 남지 않는다.
  *
- * 받는 곳: searchadvisor.naver.com → 웹마스터도구 → 사이트 등록에
+ * 받은 곳: searchadvisor.naver.com → 웹마스터도구 → 사이트 등록 → 사이트 소유확인 →
+ * HTML 태그 (2026-12-30). 아래는 그 값이다. 다시 받을 일이 생기면 같은 길로 간다:
  * https://dealy.minstargyuu.workers.dev/ 를 넣고, 사이트 소유확인 → **HTML 태그** 를 고르면
  * 나오는 content 값(따옴표 안쪽만)을 여기 적는다. 그다음 배포하고 나서 확인 버튼을 누른다.
  *
@@ -85,4 +86,4 @@ export const GOOGLE_SITE_VERIFICATION = 'BvJNI2bLBkHTs6bZL6uNILpoxosRaQ-K5XAN8dw
  *
  * 비밀이 아니고, 확인된 뒤에도 **지우면 안 된다.** [[GOOGLE_SITE_VERIFICATION]] 과 같다.
  */
-export const NAVER_SITE_VERIFICATION = '';
+export const NAVER_SITE_VERIFICATION = 'c1b8f12e5420967c624c5162a3a755013789509b';
